@@ -8,6 +8,7 @@ import { Badge } from '@/app/components/ui/badge';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -74,16 +75,22 @@ export function AdminBadgesPage() {
 
   const openEdit = (p: Product) => {
     setEditProduct(p);
-    setNewBadge(p.badge ?? '');
-    setCustomBadge('');
+    const badge = p.badge || '';
+    const isCustom = !!badge && !BADGE_OPTIONS.includes(badge);
+    setNewBadge(isCustom ? '__custom__' : badge || '__none__');
+    setCustomBadge(isCustom ? badge : '');
   };
 
   const saveBadge = async () => {
     if (!editProduct) return;
-    const badge = newBadge === '__custom__' ? customBadge.trim() : newBadge;
+    const badge = newBadge === '__none__' ? '' : newBadge === '__custom__' ? customBadge.trim() : newBadge;
+    if (newBadge === '__custom__' && !badge) {
+      toast.error('Enter a custom badge or choose No badge');
+      return;
+    }
     try {
       setSaving(true);
-      await productService.update(editProduct.id, { badge: badge || undefined });
+      await productService.update(editProduct.id, { badge });
       setProducts((prev) =>
         prev.map((p) => p.id === editProduct.id ? { ...p, badge: badge || undefined } : p)
       );
@@ -98,7 +105,7 @@ export function AdminBadgesPage() {
 
   const removeBadge = async (p: Product) => {
     try {
-      await productService.update(p.id, { badge: undefined });
+      await productService.update(p.id, { badge: '' });
       setProducts((prev) => prev.map((pp) => pp.id === p.id ? { ...pp, badge: undefined } : pp));
       toast.success('Badge removed');
     } catch (err) {
@@ -242,13 +249,13 @@ export function AdminBadgesPage() {
         <DialogContent className="max-w-sm">
           <DialogHeader>
             <DialogTitle>Set Badge</DialogTitle>
-            <p className="text-sm text-gray-500 truncate">{editProduct?.name}</p>
+            <DialogDescription>Choose or remove the badge for {editProduct?.name}.</DialogDescription>
           </DialogHeader>
           <div className="space-y-3 py-2">
             <Select value={newBadge} onValueChange={setNewBadge}>
               <SelectTrigger><SelectValue placeholder="Select badge…" /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="">No badge</SelectItem>
+                <SelectItem value="__none__">No badge</SelectItem>
                 {BADGE_OPTIONS.map((b) => <SelectItem key={b} value={b}>{b}</SelectItem>)}
                 <SelectItem value="__custom__">Custom…</SelectItem>
               </SelectContent>

@@ -46,6 +46,7 @@ export const AdminAnalyticsPage = () => {
   const [trafficSources, setTrafficSources] = useState<any[]>([]);
   const [funnelData, setFunnelData] = useState<any[]>([]);
   const [cohortData, setCohortData] = useState<any[]>([]);
+  const [cohortFailed, setCohortFailed] = useState(false);
 
   // Calculate date range
   const getDateRange = () => {
@@ -161,9 +162,8 @@ export const AdminAnalyticsPage = () => {
         }
 
         // Cohort data
-        if (cohort) {
-          setCohortData(Array.isArray(cohort) ? cohort : []);
-        }
+        setCohortFailed(cohort === null);
+        setCohortData(Array.isArray(cohort?.cohorts) ? cohort.cohorts : []);
       } catch (error) {
         console.error('Failed to fetch analytics:', error);
         toast.error('Failed to load analytics data');
@@ -438,12 +438,10 @@ export const AdminAnalyticsPage = () => {
               </Card>
             )}
 
-            {/* Cohort retention */}
-            {cohortData.length > 0 && (
               <Card>
                 <CardHeader>
-                  <CardTitle>User Cohort Retention</CardTitle>
-                  <CardDescription>Signup month cohorts — users who placed an order</CardDescription>
+                  <CardTitle>User Signup Cohorts</CardTitle>
+                  <CardDescription>Number of users grouped by signup month</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="overflow-x-auto">
@@ -455,6 +453,9 @@ export const AdminAnalyticsPage = () => {
                         </tr>
                       </thead>
                       <tbody>
+                        {cohortData.length === 0 && (
+                          <tr><td colSpan={2} className="py-2">{cohortFailed ? 'Could not load cohort data.' : 'No signup cohorts in this period.'}</td></tr>
+                        )}
                         {cohortData.map((row: any, i: number) => (
                           <tr key={i} className="border-b last:border-0">
                             <td className="py-2 pr-4">{row.cohort_year}/{String(row.cohort_month).padStart(2, '0')}</td>
@@ -466,7 +467,6 @@ export const AdminAnalyticsPage = () => {
                   </div>
                 </CardContent>
               </Card>
-            )}
           </>
         )}
       </div>
