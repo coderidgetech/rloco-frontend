@@ -189,7 +189,7 @@ export default function SubscriptionPlanBuilder() {
         const raw = (full as { vendorSubscriptions?: { plans?: VendorSubscriptionPlanRow[] } })
           .vendorSubscriptions?.plans;
         const plans =
-          Array.isArray(raw) && raw.length > 0 ? raw : DEFAULT_VENDOR_SUBSCRIPTION_PLANS;
+          Array.isArray(raw) ? raw : DEFAULT_VENDOR_SUBSCRIPTION_PLANS;
         const row = plans.find((p) => p.id === parseInt(planId, 10));
         if (row) {
           setFormData(rowToBuilderForm(row, isClone));
@@ -218,7 +218,7 @@ export default function SubscriptionPlanBuilder() {
       const raw = (full as { vendorSubscriptions?: { plans?: VendorSubscriptionPlanRow[] } })
         .vendorSubscriptions?.plans;
       let plans: VendorSubscriptionPlanRow[] =
-        Array.isArray(raw) && raw.length > 0 ? [...raw] : [...DEFAULT_VENDOR_SUBSCRIPTION_PLANS];
+        Array.isArray(raw) ? [...raw] : [...DEFAULT_VENDOR_SUBSCRIPTION_PLANS];
 
       const nextId =
         formData.id === 0
@@ -231,14 +231,12 @@ export default function SubscriptionPlanBuilder() {
           plans = plans.map((p) => ({ ...p, isDefault: false }));
         }
         plans.push(row);
-        toast.success('Subscription plan created successfully');
       } else {
         if (row.isDefault) {
           plans = plans.map((p) => (p.id === row.id ? row : { ...p, isDefault: false }));
         } else {
           plans = plans.map((p) => (p.id === row.id ? row : p));
         }
-        toast.success('Subscription plan updated successfully');
       }
 
       const configToSave = {
@@ -246,6 +244,7 @@ export default function SubscriptionPlanBuilder() {
         vendorSubscriptions: { plans },
       };
       await adminService.updateConfiguration(configToSave);
+      toast.success(formData.id === 0 ? 'Subscription plan created' : 'Subscription plan updated');
       localStorage.setItem('rloco_config_updated', Date.now().toString());
       window.dispatchEvent(new CustomEvent('rloco_config_updated'));
       navigate('/admin/configuration?tab=subscriptions');

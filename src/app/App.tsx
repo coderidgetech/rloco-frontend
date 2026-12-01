@@ -1,6 +1,6 @@
 import { Toaster } from 'sonner';
 import { BrowserRouter, HashRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { ScrollProgress } from './components/ScrollProgress';
 import { ScrollToTop } from './components/ScrollToTop';
 import { Navigation } from './components/Navigation';
@@ -52,41 +52,42 @@ import { OrderDetailPage } from './pages/OrderDetailPage';
 import { AddressesPage } from './pages/AddressesPage';
 import { DesktopHeaderWrapper } from './components/DesktopHeaderWrapper';
 import { FeaturedCollectionPage } from './pages/FeaturedCollectionPage';
-import { AdminLoginPage } from './pages/admin/AdminLoginPage';
 import { ProtectedRoute } from './components/admin/ProtectedRoute';
-import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
-import { AdminProductsPage } from './pages/admin/AdminProductsPage';
-import { AdminAddEditProductPage } from './pages/admin/AdminAddEditProductPage';
-import { AdminOrdersPage } from './pages/admin/AdminOrdersPage';
-import { AdminCustomersPage } from './pages/admin/AdminCustomersPage';
-import { AdminAddUserPage } from './pages/admin/AdminAddUserPage';
-import { AdminVendorsPage } from './pages/admin/AdminVendorsPage';
-import { AdminStaffPage } from './pages/admin/AdminStaffPage';
-import { AddVendorPage } from './pages/admin/AddVendorPage';
-import AdminVendorApplicationsPage from './pages/admin/AdminVendorApplicationsPage';
 import VendorApplyPage from './pages/VendorApplyPage';
-import { AdminCategoriesPage } from './pages/admin/AdminCategoriesPage';
-import { AdminContentPage } from './pages/admin/AdminContentPage';
-import { AdminAnalyticsPage } from './pages/admin/AdminAnalyticsPage';
-import { AdminPromotionsPage } from './pages/admin/AdminPromotionsPage';
-import { AdminSettingsPage } from './pages/admin/AdminSettingsPage';
-import { AdminConfigurationPage } from './pages/admin/AdminConfigurationPage';
-import { AdminVideosPage } from './pages/admin/AdminVideosPage';
-import SubscriptionPlanBuilder from './pages/admin/SubscriptionPlanBuilder';
-import { AdminReviewsPage } from './pages/admin/AdminReviewsPage';
-import { AdminWishlistPage } from './pages/admin/AdminWishlistPage';
-import { AdminBadgesPage } from './pages/admin/AdminBadgesPage';
-import { AdminInventoryPage } from './pages/admin/AdminInventoryPage';
-import { AdminTaxShippingPage } from './pages/admin/AdminTaxShippingPage';
-import { AdminSupportPage } from './pages/admin/AdminSupportPage';
-import { AdminReturnsPage } from './pages/admin/AdminReturnsPage';
-import { VendorSettingsPage } from './pages/admin/VendorSettingsPage';
-import { VendorAnalyticsPage } from './pages/admin/VendorAnalyticsPage';
 import { RewardsPage } from './pages/RewardsPage';
 import { CouponsPage } from './pages/CouponsPage';
 import { SupportPage } from './pages/SupportPage';
 import { pushNotificationService } from './services/pushNotificationService';
 import { useUser } from './context/UserContext';
+
+const AdminLoginPage = lazy(() => import('./pages/admin/AdminLoginPage').then((module) => ({ default: module.AdminLoginPage })));
+const AdminDashboardPage = lazy(() => import('./pages/admin/AdminDashboardPage').then((module) => ({ default: module.AdminDashboardPage })));
+const AdminProductsPage = lazy(() => import('./pages/admin/AdminProductsPage').then((module) => ({ default: module.AdminProductsPage })));
+const AdminAddEditProductPage = lazy(() => import('./pages/admin/AdminAddEditProductPage').then((module) => ({ default: module.AdminAddEditProductPage })));
+const AdminOrdersPage = lazy(() => import('./pages/admin/AdminOrdersPage').then((module) => ({ default: module.AdminOrdersPage })));
+const AdminCustomersPage = lazy(() => import('./pages/admin/AdminCustomersPage').then((module) => ({ default: module.AdminCustomersPage })));
+const AdminAddUserPage = lazy(() => import('./pages/admin/AddUserPage').then((module) => ({ default: module.AddUserPage })));
+const AdminVendorsPage = lazy(() => import('./pages/admin/AdminVendorsPage').then((module) => ({ default: module.AdminVendorsPage })));
+const AdminStaffPage = lazy(() => import('./pages/admin/AdminStaffPage').then((module) => ({ default: module.AdminStaffPage })));
+const AddVendorPage = lazy(() => import('./pages/admin/AddVendorPage').then((module) => ({ default: module.AddVendorPage })));
+const AdminVendorApplicationsPage = lazy(() => import('./pages/admin/AdminVendorApplicationsPage'));
+const AdminCategoriesPage = lazy(() => import('./pages/admin/AdminCategoriesPage').then((module) => ({ default: module.AdminCategoriesPage })));
+const AdminContentPage = lazy(() => import('./pages/admin/AdminContentPage').then((module) => ({ default: module.AdminContentPage })));
+const AdminAnalyticsPage = lazy(() => import('./pages/admin/AdminAnalyticsPage').then((module) => ({ default: module.AdminAnalyticsPage })));
+const AdminPromotionsPage = lazy(() => import('./pages/admin/AdminPromotionsPage').then((module) => ({ default: module.AdminPromotionsPage })));
+const AdminSettingsPage = lazy(() => import('./pages/admin/AdminSettingsPage').then((module) => ({ default: module.AdminSettingsPage })));
+const AdminConfigurationPage = lazy(() => import('./pages/admin/AdminConfigurationPage').then((module) => ({ default: module.AdminConfigurationPage })));
+const AdminVideosPage = lazy(() => import('./pages/admin/AdminVideosPage').then((module) => ({ default: module.AdminVideosPage })));
+const SubscriptionPlanBuilder = lazy(() => import('./pages/admin/SubscriptionPlanBuilder'));
+const AdminReviewsPage = lazy(() => import('./pages/admin/AdminReviewsPage').then((module) => ({ default: module.AdminReviewsPage })));
+const AdminWishlistPage = lazy(() => import('./pages/admin/AdminWishlistPage').then((module) => ({ default: module.AdminWishlistPage })));
+const AdminBadgesPage = lazy(() => import('./pages/admin/AdminBadgesPage').then((module) => ({ default: module.AdminBadgesPage })));
+const AdminInventoryPage = lazy(() => import('./pages/admin/AdminInventoryPage').then((module) => ({ default: module.AdminInventoryPage })));
+const AdminTaxShippingPage = lazy(() => import('./pages/admin/AdminTaxShippingPage').then((module) => ({ default: module.AdminTaxShippingPage })));
+const AdminSupportPage = lazy(() => import('./pages/admin/AdminSupportPage').then((module) => ({ default: module.AdminSupportPage })));
+const AdminReturnsPage = lazy(() => import('./pages/admin/AdminReturnsPage').then((module) => ({ default: module.AdminReturnsPage })));
+const VendorSettingsPage = lazy(() => import('./pages/admin/VendorSettingsPage').then((module) => ({ default: module.VendorSettingsPage })));
+const VendorAnalyticsPage = lazy(() => import('./pages/admin/VendorAnalyticsPage').then((module) => ({ default: module.VendorAnalyticsPage })));
 
 function PushNotificationInitializer() {
   const { isAuthenticated } = useUser();
@@ -161,7 +162,7 @@ function App() {
                       <Toaster position="top-right" richColors closeButton duration={1500} />
                       <AppLayout>
                         <MobileOnboardingRedirect>
-                          <Routes>
+                          <Suspense fallback={<div role="status">Loading page…</div>}><Routes>
                             <Route path="/" element={<ResponsiveHomePage />} />
                             <Route path="/splash" element={<Navigate to="/" replace />} />
                             <Route path="/onboarding" element={<Navigate to="/" replace />} />
@@ -232,7 +233,7 @@ function App() {
                             <Route path="/press" element={<PressPage />} />
                             <Route path="/cookies" element={<CookiesPage />} />
                             <Route path="/admin/login" element={<AdminLoginPage />} />
-                            <Route path="/admin/dashboard" element={<ProtectedRoute><AdminDashboardPage /></ProtectedRoute>} />
+                            <Route path="/admin/dashboard" element={<ProtectedRoute requiredRole="admin"><AdminDashboardPage /></ProtectedRoute>} />
                             <Route path="/admin/products" element={<ProtectedRoute><AdminProductsPage /></ProtectedRoute>} />
                             <Route path="/admin/products/add" element={<ProtectedRoute><AdminAddEditProductPage /></ProtectedRoute>} />
                             <Route path="/admin/products/edit" element={<ProtectedRoute><AdminAddEditProductPage /></ProtectedRoute>} />
@@ -244,26 +245,26 @@ function App() {
                             <Route path="/admin/vendors/add" element={<ProtectedRoute requiredRole="admin"><AddVendorPage /></ProtectedRoute>} />
                             <Route path="/admin/staff" element={<ProtectedRoute requiredRole="admin"><AdminStaffPage /></ProtectedRoute>} />
                             <Route path="/admin/vendor-applications" element={<ProtectedRoute requiredRole="admin"><AdminVendorApplicationsPage /></ProtectedRoute>} />
-                            <Route path="/admin/categories" element={<ProtectedRoute><AdminCategoriesPage /></ProtectedRoute>} />
+                            <Route path="/admin/categories" element={<ProtectedRoute requiredRole="admin"><AdminCategoriesPage /></ProtectedRoute>} />
                             <Route path="/admin/content" element={<ProtectedRoute requiredRole="admin"><AdminContentPage /></ProtectedRoute>} />
-                            <Route path="/admin/analytics" element={<ProtectedRoute><AdminAnalyticsPage /></ProtectedRoute>} />
+                            <Route path="/admin/analytics" element={<ProtectedRoute requiredRole="admin"><AdminAnalyticsPage /></ProtectedRoute>} />
                             <Route path="/admin/promotions" element={<ProtectedRoute requiredRole="admin"><AdminPromotionsPage /></ProtectedRoute>} />
                             <Route path="/admin/settings" element={<ProtectedRoute requiredRole="admin"><AdminSettingsPage /></ProtectedRoute>} />
                             <Route path="/admin/configuration" element={<ProtectedRoute requiredRole="admin"><AdminConfigurationPage /></ProtectedRoute>} />
-                            <Route path="/admin/videos" element={<ProtectedRoute><AdminVideosPage /></ProtectedRoute>} />
+                            <Route path="/admin/videos" element={<ProtectedRoute requiredRole="admin"><AdminVideosPage /></ProtectedRoute>} />
                             <Route path="/admin/subscription-plans/builder" element={<ProtectedRoute requiredRole="admin"><SubscriptionPlanBuilder /></ProtectedRoute>} />
-                            <Route path="/admin/reviews" element={<ProtectedRoute><AdminReviewsPage /></ProtectedRoute>} />
-                            <Route path="/admin/wishlist" element={<ProtectedRoute><AdminWishlistPage /></ProtectedRoute>} />
+                            <Route path="/admin/reviews" element={<ProtectedRoute requiredRole="admin"><AdminReviewsPage /></ProtectedRoute>} />
+                            <Route path="/admin/wishlist" element={<ProtectedRoute requiredRole="admin"><AdminWishlistPage /></ProtectedRoute>} />
                             <Route path="/admin/badges" element={<ProtectedRoute requiredRole="admin"><AdminBadgesPage /></ProtectedRoute>} />
                             <Route path="/admin/returns" element={<ProtectedRoute requiredRole="admin"><AdminReturnsPage /></ProtectedRoute>} />
                             <Route path="/admin/inventory" element={<ProtectedRoute requiredRole="admin"><AdminInventoryPage /></ProtectedRoute>} />
                             <Route path="/admin/tax-shipping" element={<ProtectedRoute requiredRole="admin"><AdminTaxShippingPage /></ProtectedRoute>} />
-                            <Route path="/admin/support" element={<ProtectedRoute><AdminSupportPage /></ProtectedRoute>} />
+                            <Route path="/admin/support" element={<ProtectedRoute requiredRole="admin"><AdminSupportPage /></ProtectedRoute>} />
                             <Route path="/admin/vendor-settings" element={<ProtectedRoute requiredRole="vendor"><VendorSettingsPage /></ProtectedRoute>} />
                             <Route path="/admin/vendor-analytics" element={<ProtectedRoute requiredRole="vendor"><VendorAnalyticsPage /></ProtectedRoute>} />
                             <Route path="/configuration" element={<Navigate to="/admin/configuration" replace />} />
                             <Route path="*" element={<ResponsiveNotFoundPage />} />
-                          </Routes>
+                          </Routes></Suspense>
                         </MobileOnboardingRedirect>
                       </AppLayout>
                     </OrderProvider>

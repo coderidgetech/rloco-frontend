@@ -63,7 +63,7 @@ export const AdminLayout = ({ children }: AdminLayoutProps) => {
       label: 'Dashboard',
       icon: LayoutDashboard,
       path: '/admin/dashboard',
-      permission: 'vendor',
+      permission: 'admin',
     },
     {
       label: 'Products',
@@ -127,7 +127,7 @@ export const AdminLayout = ({ children }: AdminLayoutProps) => {
       label: 'Analytics',
       icon: BarChart3,
       path: '/admin/analytics',
-      permission: 'vendor',
+      permission: 'admin',
     },
     {
       label: 'Promotions',
@@ -139,7 +139,7 @@ export const AdminLayout = ({ children }: AdminLayoutProps) => {
       label: 'Support',
       icon: MessageSquare,
       path: '/admin/support',
-      permission: 'vendor',
+      permission: 'admin',
     },
     {
       label: 'Returns',
@@ -166,10 +166,34 @@ export const AdminLayout = ({ children }: AdminLayoutProps) => {
       permission: 'admin',
     },
     {
+      label: 'Videos',
+      icon: ClipboardList,
+      path: '/admin/videos',
+      permission: 'admin',
+    },
+    {
+      label: 'Reviews',
+      icon: MessageSquare,
+      path: '/admin/reviews',
+      permission: 'admin',
+    },
+    {
+      label: 'Wishlist Analytics',
+      icon: BarChart3,
+      path: '/admin/wishlist',
+      permission: 'admin',
+    },
+    {
+      label: 'Product Badges',
+      icon: Tag,
+      path: '/admin/badges',
+      permission: 'admin',
+    },
+    {
       label: 'Settings',
       icon: Settings,
       path: '/admin/settings',
-      permission: 'vendor',
+      permission: 'admin',
     },
   ];
 
@@ -194,7 +218,7 @@ export const AdminLayout = ({ children }: AdminLayoutProps) => {
             >
               {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
-            <Link to="/admin/dashboard" className="flex items-center gap-1 md:gap-2 min-w-0">
+            <Link to={user?.role === 'vendor' ? '/admin/vendor-analytics' : user?.role === 'staff' ? '/admin/products' : '/admin/dashboard'} className="flex items-center gap-1 md:gap-2 min-w-0">
               <div className="w-20 md:w-24 shrink-0">
                 <RlocoLogo size="sm" className="justify-start" />
               </div>
@@ -227,10 +251,10 @@ export const AdminLayout = ({ children }: AdminLayoutProps) => {
                   <Home className="mr-2 h-4 w-4" />
                   Back to store
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => navigate('/admin/settings')}>
+                {user?.role !== 'staff' && <DropdownMenuItem onClick={() => navigate(user?.role === 'vendor' ? '/admin/vendor-settings' : '/admin/settings')}>
                   <Settings className="mr-2 h-4 w-4" />
                   Settings
-                </DropdownMenuItem>
+                </DropdownMenuItem>}
                 <DropdownMenuItem onClick={handleLogout}>
                   <LogOut className="mr-2 h-4 w-4" />
                   Log out

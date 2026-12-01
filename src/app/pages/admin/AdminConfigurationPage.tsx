@@ -96,7 +96,7 @@ export const AdminConfigurationPage = () => {
         importConfig(JSON.stringify(mergeSiteConfigFromApi(data as Record<string, unknown>)));
         const apiPlans = (data as { vendorSubscriptions?: { plans?: VendorSubscriptionPlanRow[] } })
           .vendorSubscriptions?.plans;
-        if (Array.isArray(apiPlans) && apiPlans.length > 0) {
+        if (Array.isArray(apiPlans)) {
           setSubscriptionPlans(apiPlans);
         }
       } catch (error: unknown) {
@@ -155,29 +155,38 @@ export const AdminConfigurationPage = () => {
     navigate(`/admin/subscription-plans/builder?id=${plan.id}&clone=true`);
   };
 
+  const savePlans = async (change: (plans: VendorSubscriptionPlanRow[]) => VendorSubscriptionPlanRow[], message: string) => {
+    if (saving) return;
+    setSaving(true);
+    try {
+      const latest = await adminService.getConfiguration();
+      const storedPlans = latest.vendorSubscriptions?.plans;
+      const plans = change(Array.isArray(storedPlans) ? storedPlans : DEFAULT_VENDOR_SUBSCRIPTION_PLANS);
+      await adminService.updateConfiguration({
+        ...latest,
+        vendorSubscriptions: { ...latest.vendorSubscriptions, plans },
+      });
+      setSubscriptionPlans(plans);
+      toast.success(message);
+    } catch (error) {
+      toast.error(getApiErrorMessage(error, 'Failed to save subscription plans'));
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const handleDeletePlan = (planId: number) => {
     if (confirm('Are you sure you want to delete this subscription plan?')) {
-      setSubscriptionPlans(subscriptionPlans.filter((p) => p.id !== planId));
-      toast.success('Subscription plan deleted');
+      void savePlans((plans) => plans.filter((plan) => plan.id !== planId), 'Subscription plan deleted');
     }
   };
 
   const handleSetDefaultPlan = (planId: number) => {
-    setSubscriptionPlans(
-      subscriptionPlans.map((p) => ({
-        ...p,
-        isDefault: p.id === planId,
-      }))
-    );
-    toast.success('Default plan updated');
+    void savePlans((plans) => plans.map((plan) => ({ ...plan, isDefault: plan.id === planId })), 'Default plan updated');
   };
 
   const handleTogglePlanActive = (planId: number) => {
-    setSubscriptionPlans(
-      subscriptionPlans.map((p) =>
-        p.id === planId ? { ...p, active: !p.active } : p
-      )
-    );
+    void savePlans((plans) => plans.map((plan) => plan.id === planId ? { ...plan, active: !plan.active } : plan), 'Plan status saved');
   };
 
   const handlePreview = () => {
@@ -1643,6 +1652,7 @@ export const AdminConfigurationPage = () => {
                   <div className="flex items-center gap-2">
                     <div className="flex items-center border rounded-lg p-1 bg-gray-50">
                       <button
+                        aria-label="Table view"
                         onClick={() => setViewMode('table')}
                         className={`px-3 py-1 rounded ${
                           viewMode === 'table'
@@ -1653,6 +1663,7 @@ export const AdminConfigurationPage = () => {
                         <List className="h-4 w-4" />
                       </button>
                       <button
+                        aria-label="Grid view"
                         onClick={() => setViewMode('grid')}
                         className={`px-3 py-1 rounded ${
                           viewMode === 'grid'
@@ -1928,6 +1939,7 @@ export const AdminConfigurationPage = () => {
                       <div className="mt-2 pt-2 border-t flex gap-2 text-xs">
                         {!plan.isDefault && (
                           <button
+                            disabled={saving}
                             onClick={() => handleSetDefaultPlan(plan.id)}
                             className="text-primary hover:underline"
                           >
@@ -1935,6 +1947,7 @@ export const AdminConfigurationPage = () => {
                           </button>
                         )}
                         <button
+                          disabled={saving}
                           onClick={() => handleTogglePlanActive(plan.id)}
                           className="text-gray-600 hover:underline"
                         >

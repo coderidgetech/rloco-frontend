@@ -48,7 +48,7 @@ export const ProtectedRoute = ({ children, requiredRole }: ProtectedRouteProps) 
   }
 
   if (requiredRole && !hasPermission(requiredRole)) {
-    return <Navigate to="/admin/dashboard" replace />;
+    return <Navigate to={user?.role === 'vendor' ? '/admin/vendor-analytics' : '/admin/products'} replace />;
   }
 
   return <>{children}</>;

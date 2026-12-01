@@ -19,8 +19,8 @@ export const AdminLoginPage = () => {
   const { login, user, isLoading } = useAdmin();
   const navigate = useNavigate();
 
-  if (!isLoading && user && (user.role === 'admin' || user.role === 'vendor')) {
-    return <Navigate to="/admin/dashboard" replace />;
+  if (!isLoading && user && ['admin', 'vendor', 'staff'].includes(user.role)) {
+    return <Navigate to={user.role === 'vendor' ? '/admin/vendor-analytics' : user.role === 'staff' ? '/admin/products' : '/admin/dashboard'} replace />;
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -32,7 +32,6 @@ export const AdminLoginPage = () => {
       const success = await login(email, password);
       if (success) {
         toast.success('Successfully logged in!');
-        navigate('/admin/dashboard');
       } else {
         setError('Invalid email or password');
       }

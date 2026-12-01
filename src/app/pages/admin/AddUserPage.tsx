@@ -7,10 +7,8 @@ import { Label } from '../../components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card';
 import {
   ArrowLeft,
-  User,
   Mail,
   Lock,
-  Shield,
   Save,
   Eye,
   EyeOff,
@@ -18,13 +16,6 @@ import {
 import { toast } from 'sonner';
 import { PH } from '../../lib/formPlaceholders';
 import { getApiErrorMessage } from '../../lib/apiErrors';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '../../components/ui/select';
 import api from '../../lib/api';
 
 export const AddUserPage = () => {
@@ -35,7 +26,6 @@ export const AddUserPage = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [role, setRole] = useState<'customer' | 'admin'>('customer');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -84,15 +74,14 @@ export const AddUserPage = () => {
     setIsLoading(true);
 
     try {
-      await api.post('/admin/users', { email, password, name, role });
-      toast.success(`${role === 'admin' ? 'Administrator' : 'Customer'} created successfully!`);
+      await api.post('/admin/users', { email, password, name, role: 'customer' });
+      toast.success('Customer created successfully');
 
       // Reset form
       setName('');
       setEmail('');
       setPassword('');
       setConfirmPassword('');
-      setRole('customer');
       setErrors({});
 
       // Navigate back to customers page
@@ -122,7 +111,7 @@ export const AddUserPage = () => {
               Back
             </Button>
             <div>
-              <h1 className="text-3xl font-bold">Create New User</h1>
+              <h1 className="text-3xl font-bold">Add Customer</h1>
               <p className="text-gray-600 mt-1">
                 Add a new user to the system
               </p>
@@ -140,34 +129,6 @@ export const AddUserPage = () => {
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Role Selection */}
-              <div className="space-y-2">
-                <Label htmlFor="role">User Role</Label>
-                <Select value={role} onValueChange={(value: 'customer' | 'admin') => setRole(value)}>
-                  <SelectTrigger id="role">
-                    <SelectValue placeholder="Select role" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="customer">
-                      <div className="flex items-center gap-2">
-                        <User size={16} />
-                        <span>Customer</span>
-                      </div>
-                    </SelectItem>
-                    <SelectItem value="admin">
-                      <div className="flex items-center gap-2">
-                        <Shield size={16} />
-                        <span>Admin</span>
-                      </div>
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
-                <p className="text-sm text-gray-500">
-                  {role === 'admin' && 'Admin users have full access to all system features'}
-                  {role === 'customer' && 'Customers can browse and purchase products'}
-                </p>
-              </div>
-
               {/* Name */}
               <div className="space-y-2">
                 <Label htmlFor="name">Full Name *</Label>
@@ -276,7 +237,7 @@ export const AddUserPage = () => {
                   ) : (
                     <>
                       <Save className="h-4 w-4 mr-2" />
-                      Create User
+                      Create Customer
                     </>
                   )}
                 </Button>
