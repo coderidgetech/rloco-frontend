@@ -153,12 +153,14 @@ export const AdminAnalyticsPage = () => {
         setTrafficSources(formattedTrafficSources);
 
         // Format funnel data
-        if (funnel) {
+        if (funnel?.funnel) {
           setFunnelData([
-            { name: 'Add to Cart', value: funnel.add_to_cart ?? 0, fill: '#000' },
-            { name: 'Checkout Started', value: funnel.checkout_started ?? 0, fill: '#444' },
-            { name: 'Purchase', value: funnel.purchase ?? 0, fill: '#888' },
+            { name: 'Add to Cart', value: funnel.funnel.add_to_cart ?? 0, fill: '#000' },
+            { name: 'Checkout Started', value: funnel.funnel.checkout_started ?? 0, fill: '#444' },
+            { name: 'Purchase', value: funnel.funnel.purchase ?? 0, fill: '#888' },
           ]);
+        } else {
+          setFunnelData([]);
         }
 
         // Cohort data
@@ -408,6 +410,7 @@ export const AdminAnalyticsPage = () => {
           </Card>
         </div>
             {/* Conversion Funnel */}
+            {funnelData.length === 0 && <p role="status">Could not load conversion funnel data.</p>}
             {funnelData.length > 0 && (
               <Card>
                 <CardHeader>

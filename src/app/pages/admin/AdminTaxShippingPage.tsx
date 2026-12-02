@@ -9,6 +9,7 @@ import { Switch } from '../../components/ui/switch';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogFooter,
@@ -152,7 +153,10 @@ function ShippingTab() {
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-md">
-          <DialogHeader><DialogTitle>{editing ? 'Edit Shipping Method' : 'New Shipping Method'}</DialogTitle></DialogHeader>
+          <DialogHeader>
+            <DialogTitle>{editing ? 'Edit Shipping Method' : 'New Shipping Method'}</DialogTitle>
+            <DialogDescription>Set the delivery options and pricing for this shipping method.</DialogDescription>
+          </DialogHeader>
           <div className="space-y-4 py-2">
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
@@ -315,7 +319,10 @@ function TaxTab() {
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-md">
-          <DialogHeader><DialogTitle>{editing ? 'Edit Tax Rate' : 'New Tax Rate'}</DialogTitle></DialogHeader>
+          <DialogHeader>
+            <DialogTitle>{editing ? 'Edit Tax Rate' : 'New Tax Rate'}</DialogTitle>
+            <DialogDescription>Set the rate and where it applies.</DialogDescription>
+          </DialogHeader>
           <div className="space-y-4 py-2">
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">

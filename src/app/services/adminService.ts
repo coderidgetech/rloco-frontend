@@ -221,8 +221,8 @@ export const adminService = {
   },
 
   // Reviews Admin
-  async listAllReviews(params?: { limit?: number; skip?: number; status?: string }): Promise<PaginatedResponse<any>> {
-    const response = await api.get<PaginatedResponse<any>>('/admin/reviews', { params });
+  async listAllReviews(params?: { limit?: number; skip?: number; status?: string }): Promise<{ reviews: any[]; total: number }> {
+    const response = await api.get<{ reviews: any[]; total: number }>('/admin/reviews', { params });
     return response.data;
   },
 

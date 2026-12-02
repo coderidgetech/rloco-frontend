@@ -14,7 +14,6 @@ import {
   CheckCircle,
   XCircle,
   Eye,
-  Trash2,
   MoreVertical,
   TrendingUp,
   MessageSquare,
@@ -63,12 +62,13 @@ export function AdminReviewsPage() {
     try {
       setLoading(true);
       const response = await adminService.listAllReviews({
-        status: filterStatus === 'all' ? undefined : filterStatus,
+        // An omitted status defaults to approved; whitespace is unfiltered by the API.
+        status: filterStatus === 'all' ? ' ' : filterStatus,
         limit: 1000,
       });
       
       // Transform API response to match Review interface
-      const transformedReviews: Review[] = (response.data || []).map((review: any) => ({
+      const transformedReviews: Review[] = (response.reviews || []).map((review: any) => ({
         id: review.id || review._id,
         productId: review.product_id || review.productId,
         productName: review.product?.name || review.product_name || 'Unknown Product',
@@ -117,17 +117,6 @@ export function AdminReviewsPage() {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    try {
-      // Note: There might not be a delete endpoint, but we can try to reject it
-      await adminService.updateReviewStatus(id, 'rejected');
-      toast.success('Review removed');
-      await fetchReviews();
-    } catch (error: unknown) {
-      toast.error(getApiErrorMessage(error, 'Failed to delete review'));
-    }
-  };
-
   const filteredReviews = reviews.filter(review => {
     const matchesSearch = review.productName.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          review.customerName.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -141,7 +130,7 @@ export function AdminReviewsPage() {
     total: reviews.length,
     pending: reviews.filter(r => r.status === 'pending').length,
     approved: reviews.filter(r => r.status === 'approved').length,
-    avgRating: (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1),
+    avgRating: reviews.length ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1) : '—',
     reported: reviews.filter(r => r.reported > 0).length,
   };
 
@@ -326,10 +315,6 @@ export function AdminReviewsPage() {
                             <DropdownMenuItem onClick={() => handleReject(review.id)}>
                               <XCircle size={16} className="mr-2" />
                               Reject
-                            </DropdownMenuItem>
-                            <DropdownMenuItem onClick={() => handleDelete(review.id)} className="text-red-600">
-                              <Trash2 size={16} className="mr-2" />
-                              Delete
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>

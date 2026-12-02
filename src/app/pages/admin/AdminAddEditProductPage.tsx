@@ -491,7 +491,7 @@ export const AdminAddEditProductPage = () => {
         is_gift: formData.isGift,
         available_markets: formData.availableMarkets,
         status: formData.status,
-        badge: formData.badge || undefined,
+        badge: isEdit ? (formData.badge || '') : (formData.badge || undefined),
         video_url: formData.videoUrl || undefined,
         brand: formData.brand || undefined,
         barcode: formData.barcode || undefined,
